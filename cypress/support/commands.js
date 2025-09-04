@@ -23,3 +23,22 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+import Menu from "../pom/menu"
+import LoginPage from "../pom/loginPage";
+
+Cypress.Commands.add("Login", function (email, password) {
+
+    const loginPage = new LoginPage();
+    cy.visit('/');
+    loginPage.enterEmailAddress(email);
+    loginPage.enterPassword(password);
+    loginPage.clickLoginBtn();
+
+})
+
+Cypress.Commands.add("Logout", function () {
+
+    const menu = new Menu();
+    menu.clickLogout();
+
+})
