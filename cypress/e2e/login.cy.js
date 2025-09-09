@@ -3,6 +3,7 @@ import LoginPage from "../pom/loginPage"
 
 const loginPage = new LoginPage();
 let userData;
+
 describe("All Login test cases", function () {
 
 
