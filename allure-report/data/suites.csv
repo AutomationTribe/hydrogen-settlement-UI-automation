@@ -1,0 +1,8 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","21771","should filter settlement report by Instant Pay","","Wed Sep 10 11:50:23 WAT 2025","passed","Wed Sep 10 11:50:45 WAT 2025","","All settlement report tests","",""
+"","317426","Verify user can generate a POS batch","","Wed Sep 10 11:50:51 WAT 2025","passed","Wed Sep 10 11:56:08 WAT 2025","","All generate batch test cases","",""
+"","21048","should filter settlement report by IPAY on POS","","Wed Sep 10 11:49:59 WAT 2025","passed","Wed Sep 10 11:50:20 WAT 2025","","All settlement report tests","",""
+"","4653","validate user can login with valid super admin credentials","","Wed Sep 10 11:56:29 WAT 2025","passed","Wed Sep 10 11:56:34 WAT 2025","","All Login test cases","",""
+"","4194","validate user can login with valid finance officer credentials","","Wed Sep 10 11:56:21 WAT 2025","passed","Wed Sep 10 11:56:26 WAT 2025","","All Login test cases","",""
+"","24355","should filter settlement report by POS","","Wed Sep 10 11:49:09 WAT 2025","passed","Wed Sep 10 11:49:33 WAT 2025","","All settlement report tests","",""
+"","19958","should filter settlement report by A2A","","Wed Sep 10 11:49:36 WAT 2025","passed","Wed Sep 10 11:49:56 WAT 2025","","All settlement report tests","",""
