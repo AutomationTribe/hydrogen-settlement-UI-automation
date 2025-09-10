@@ -1,32 +1,18 @@
-describe("All payout test cases", function () {
+let username, password;
+describe("All generate batch test cases", function () {
 
-    let initiator, approver, password;
 
-    before("Load data", function () {
+    before('Load fixture', function () {
+        cy.fixture('user.json').then((data) => {
 
-        cy.fixture('user').then((data) => {
 
-            initiator = data.superadmin;
-            approver = data.settlementofficer;
-            password = data.password
-
-            cy.GenerateTransaction().then((res) => {
-
-                expect(res.status).to.eq(201);
-
-                cy.DefaultSettlementConfig().then((response) => {
-                    expect(res.status).to.eq(201);
-                })
-            })
-
-            cy.wait(300000);
-            cy.Login(initiator, password);
+            username = data.superadmin;
+            password = data.password;
         })
     })
+    it("Verify user can generate a POS batch", function () {
 
-    it('should approve a payout', function () {
-
-        cy.log("hello");
-
+        cy.GenerateBatch(username, password);
     })
+
 })

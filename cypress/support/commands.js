@@ -277,3 +277,17 @@ Cypress.Commands.add("DefaultSettlementConfig", function (token) {
 
 })
 
+Cypress.Commands.add("GenerateBatch", function (username, password) {
+
+    //Generate transactions for product
+    cy.GenerateTransaction().then((res) => {
+        cy.DefaultSettlementConfig().then((response) => {
+
+            cy.wait(300000);
+            cy.Login(username, password);
+
+        })
+    })
+
+})
+
