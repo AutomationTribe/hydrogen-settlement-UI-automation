@@ -25,6 +25,7 @@
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 import Menu from "../pom/menu"
 import LoginPage from "../pom/loginPage";
+import Papa from "papaparse";
 
 let options, requestBody, token;
 
@@ -110,7 +111,7 @@ Cypress.Commands.add("GenerateLoginToken", function () {
 
 })
 
-Cypress.Commands.add("GenerateTransaction", function (amount = 100,) {
+Cypress.Commands.add("GenerateTransaction", function (amount = 100, merchantId = "30017458") {
 
     function generateUUID() {
         return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -122,15 +123,15 @@ Cypress.Commands.add("GenerateTransaction", function (amount = 100,) {
 
     const transactionId = generateUUID();
     const timestamp = new Date().toISOString();
-
+    const clearnMID = String(merchantId).trim();
     requestBody = {
         "transactionId": transactionId,
         "gatewayReferenceNumber": "qqrwqeer12afssf2efsexrrrrsrdrr",
-        "amount": "800",
+        "amount": amount,
         "approvalCode": "",
-        "approvedAmount": "800",
-        "merchantId": "503006974597",
-        "externalMerchantId": "503006974597",
+        "approvedAmount": amount,
+        "merchantId": clearnMID,
+        "externalMerchantId": clearnMID,
         "authDate": timestamp,
         "authRefNum": "",
         "cardholderName": "",
@@ -193,6 +194,8 @@ Cypress.Commands.add("GenerateTransaction", function (amount = 100,) {
         "metaData": "test4"
 
     };
+
+    JSON.stringify(requestBody);
 
     options = {
         method: 'POST',
@@ -277,16 +280,37 @@ Cypress.Commands.add("DefaultSettlementConfig", function (token) {
 
 })
 
-Cypress.Commands.add("GenerateBatch", function (username, password) {
+Cypress.Commands.add("GenerateBatch2", function (username, password, amount, merchantId) {
 
     //Generate transactions for product
-    cy.GenerateTransaction().then((res) => {
+    cy.GenerateTransaction(amount, merchantId).then((res) => {
         cy.DefaultSettlementConfig().then((response) => {
 
             cy.wait(300000);
             cy.Login(username, password);
 
         })
+    })
+
+})
+
+Cypress.Commands.add("GenerateBatch", function (username, password, amount, NumberOfMIDS) {
+
+    cy.fixture("merchants2.csv").then((csvString) => {
+        const parsed = Papa.parse(csvString, { header: true }).data;
+        cy.wrap(null).then(() => {
+            for (let i = 0; i < NumberOfMIDS && i < parsed.length; i++) {
+
+                const mid = String(parsed[i].merchantId).trim();
+                cy.GenerateTransaction(amount, mid);
+            }
+        }).then(() => {
+            // only run after transactions are done
+            cy.DefaultSettlementConfig().then((res) => {
+                cy.wait(300000);
+                cy.Login(username, password);
+            })
+        });
     })
 
 })
